@@ -1,0 +1,31 @@
+name: Build MAQWATI Admin Web
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web (Release)
+        run: flutter build web --release --base-href "/"
+
+      - name: Upload ready web build for InfinityFree
+        uses: actions/upload-artifact@v4
+        with:
+          name: maqwati-admin-web-build
+          path: build/web
